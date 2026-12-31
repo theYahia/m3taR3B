@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.1.0",
+  "operator": {
+    "brand": "m3taR3B",
+    "moniker": "m3taR3B",
+    "github_repo": "https://github.com/theYahia/m3taR3B",
+    "website": "https://theyahia.github.io/m3taR3B/",
+    "updated_at": "2026-12-31"
+  },
+  "networks": [
+    {
+      "id": "genlayer-clarke",
+      "name": "GenLayer Testnet Clarke",
+      "category": "ai-consensus",
+      "stage": "testnet",
+      "chain_id": "4221",
+      "role": ["validator", "keeper"],
+      "stack": ["genlayer-node", "genvm", "antseed-kbf-same"],
+      "skill_path": "skills/genlayer-antseed-validator/SKILL.md",
+      "status": "deploying"
+    },
+    {
+      "id": "bittensor-sn5-hone",
+      "name": "Bittensor Mainnet — SN5 Hone (dTAO)",
+      "category": "ai-rlvr-cashflow",
+      "stage": "mainnet-day1-cashflow",
+      "chain_id": "bittensor-sn5",
+      "role": ["miner"],
+      "stack": ["hone-subnet", "docker-grader", "antseed-kbf-same"],
+      "skill_path": "skills/bittensor-sn5-hone-antseed/SKILL.md",
+      "status": "benchmarking"
+    },
+    {
+      "id": "zcash-crosslink-v23",
+      "name": "Zcash Crosslink Feature Net (v23 / Round 4)",
+      "category": "privacy-hybrid-pos",
+      "stage": "incentivized-testnet-zec",
+      "chain_id": "crosslink-round4",
+      "role": ["finalizer", "internal-miner"],
+      "stack": ["zebrad", "crosslink-monolith", "zcash-ansible"],
+      "skill_path": "skills/zcash-crosslink-finalizer/SKILL.md",
+      "status": "deploying"
+    },
+    {
+      "id": "flop-testnet",
+      "name": "FLOP Network Testnet",
+      "category": "ai-poui-substrate",
+      "stage": "testnet",
+      "chain_id": "flop_testnet",
+      "role": ["validator", "da-worker"],
+      "stack": ["substrate", "babe", "aleph-bft", "da-validator"],
+      "skill_path": "skills/flop-validator-ops/SKILL.md",
+      "status": "applying"
+    },
+    {
+      "id": "logos-testnet-v044",
+      "name": "Logos / Nomos Testnet v0.4.4",
+      "category": "privacy-pos-l1",
+      "stage": "testnet",
+      "chain_id": "logos-v0.4.4",
+      "role": ["blend-core-node", "empowering-bootstrap"],
+      "stack": ["logosctl", "cryptarchia", "blend", "zk-circuits"],
+      "skill_path": "skills/logos-node-ops/SKILL.md",
+      "status": "deploying"
+    },
+    {
+      "id": "junoclaw-g2",
+      "name": "JunoClaw G2 Public Testnet",
+      "category": "ai-robotics-pq-l1",
+      "stage": "testnet",
+      "chain_id": "junoclaw-g2",
+      "role": ["observer", "r6-reshare-candidate"],
+      "stack": ["slay3rd", "commonware-simplex-bft", "bls12-381-mayo2", "wavs"],
+      "skill_path": "skills/junoclaw-g2-observer/SKILL.md",
+      "status": "deploying"
+    },
+    {
+      "id": "amadeus-mainnet-pretge",
+      "name": "Amadeus Protocol (Pure Protocol Node)",
+      "category": "ai-upow-l1",
+      "stage": "mainnet-pretge",
+      "chain_id": "amadeus",
+      "role": ["upow-validator"],
+      "stack": ["amadeusd", "avx-512-vnni-matmul"],
+      "skill_path": null,
+      "status": "conditional-wave2"
+    },
+    {
+      "id": "quip-testnet",
+      "name": "Quip Network Testnet",
+      "category": "pouw-post-quantum-substrate",
+      "stage": "testnet",
+      "chain_id": "20033",
+      "role": ["validator", "ising-solver"],
+      "stack": ["quip-validator", "quip-solver", "wots-shrincs"],
+      "skill_path": null,
+      "status": "wave2-watch"
+    },
+    {
+      "id": "qms-testnet2",
+      "name": "QMS Network Testnet 2",
+      "category": "pouw-post-quantum",
+      "stage": "testnet",
+      "chain_id": "19480",
+      "role": ["qubo-solver"],
+      "stack": ["casimir-pouw", "ml-dsa-44"],
+      "skill_path": null,
+      "status": "wave2-watch"
+    }
+  ]
+}

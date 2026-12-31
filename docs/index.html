@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+		<meta content="m3taR3B — Sovereign AI & Privacy Infrastructure Validator (MetaRebalance)" name="description" />
+		<meta content="m3taR3B, AI validator, GenLayer, AntSeed, Bittensor, Zcash, staking" name="keywords" />
+		<meta content="m3taR3B" name="author" />
+		<title>m3taR3B — Sovereign AI Validator</title>
+		<style>
+			@import url('https://fonts.googleapis.com/css?family=Raleway:300&display=swap');
+			@import url('https://fonts.googleapis.com/css?family=Monoton&display=swap');
+			@import url('https://fonts.googleapis.com/css?family=Poppins:500&display=swap');
+
+			/* ZERO LEVEL */
+
+			::-webkit-scrollbar {
+				width: 4px;
+				color: #c70039;
+				transition: all 0.4s ease;
+			}
+
+			::-webkit-scrollbar-thumb {
+				background: #c70039;
+				border-radius: 4px;
+				width: 4px;
+				transition: all 0.4s ease;
+			}
+
+			::-webkit-scrollbar-track {
+				background: #101010;
+				border-radius: 4px;
+				width: 4px;
+			}
+
+			/* 0 styles */
+
+			* {
+				padding: 0;
+				margin: 0;
+				bottom: 0;
+				box-sizing: border-box;
+			}
+
+			*::after,
+			*::before {
+				-webkit-box-sizing: border-box;
+				box-sizing: border-box;
+			}
+
+			:focus,
+			:active {
+				outline: none;
+			}
+
+			a:focus,
+			a:active {
+				outline: none;
+			}
+
+			nav,
+			footer,
+			header,
+			aside {
+				display: block;
+			}
+
+			html,
+			body {
+				font-family: 'Poppins', sans-serif;
+				height: 100vh;
+				width: 100%;
+				font-size: 100%;
+				line-height: 1;
+				font-size: 14px;
+				-webkit-text-size-adjust: 100%;
+				-moz-text-size-adjust: 100%;
+				-ms-text-size-adjust: 100%;
+				text-size-adjust: 100%;
+			}
+
+			body {
+				position: relative;
+				overflow-y: hidden;
+			}
+
+			.bg {
+				position: fixed;
+				z-index: -2;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				overflow: hidden;
+			}
+
+			.bg img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			a {
+				background-color: transparent;
+			}
+
+			b,
+			strong {
+				font-weight: bolder;
+			}
+
+			h1,
+			h2,
+			h3,
+			h4,
+			h5,
+			h6 {
+				font-size: inherit;
+				font-weight: inherit;
+			}
+
+			img {
+				vertical-align: top;
+				border-style: none;
+			}
+
+			ul,
+			li {
+				list-style: none;
+			}
+
+			a {
+				text-decoration: none;
+				color: #fff;
+			}
+
+			a:hover {
+				text-decoration: none;
+			}
+
+			button,
+			input,
+			optgroup,
+			select,
+			textarea {
+				font-family: inherit;
+				font-size: 100%;
+				line-height: 1.15;
+				margin: 0;
+			}
+
+			input,
+			button,
+			textarea {
+				font-weight: inherit;
+			}
+
+			/* GLOBAL */
+			#particles {
+				position: absolute;
+				width: 100%;
+				height: 100%;
+				z-index: -1;
+			}
+
+			#loader {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+				height: 100vh;
+				position: fixed;
+				z-index: 100;
+				font-family: 'Poppins', sans-serif;
+				background-color: #141222;
+				color: #ffffff;
+				letter-spacing: 0.14em;
+				font-size: clamp(36px, 8vw, 68px);
+				width: 100%;
+			}
+
+			.cursor {
+				height: 50px;
+				width: 50px;
+				display: block;
+				border-radius: 50%;
+				border: 1px solid whitesmoke;
+				background: transparent;
+				pointer-events: none;
+				position: fixed;
+				top: -25px;
+				left: -25px;
+				z-index: 10;
+				opacity: 0.6;
+			}
+
+			.scale-anim {
+				transition: scale 0.5s ease;
+			}
+
+			.star {
+				position: absolute;
+				max-width: 700px;
+				max-height: 700px;
+				left: -10%;
+				bottom: 10%;
+			}
+
+			.star-img {
+				width: 100%;
+				height: auto;
+				opacity: 0.3;
+				transform: rotate(15deg);
+			}
+
+			.link-box {
+				position: absolute;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 20px;
+				top: 40%;
+				left: 75px;
+			}
+
+			.link-item:hover img {
+				opacity: 1;
+			}
+
+			.link-item img {
+				width: 28px;
+				height: 28px;
+				opacity: 0.6;
+				transition: all 0.2s ease-in-out;
+			}
+
+			.link-animation::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				transform: translate(-50%, -50%);
+				font-size: 90px;
+				font-weight: 400;
+				font-family: monoton;
+				color: rgb(255, 255, 255, 0.1);
+				z-index: 2;
+				pointer-events: none;
+				opacity: 0;
+				letter-spacing: 90px;
+				transition: all 0.4s ease;
+			}
+
+			.link-animation:hover::before {
+				content: attr(data-text);
+				opacity: 1;
+				letter-spacing: 10px;
+			}
+
+			.link-mob-animation::before {
+				content: '';
+				position: absolute;
+				top: 20%;
+				left: 50%;
+				display: flex;
+				justify-content: center;
+				transform: translate(-50%, -50%);
+				align-items: center;
+				font-size: 90px;
+				font-weight: 400;
+				font-family: monoton;
+				color: rgb(255, 255, 255, 0.1);
+				z-index: 2;
+				pointer-events: none;
+				opacity: 0;
+				letter-spacing: 90px;
+				transition: all 0.4s ease;
+			}
+
+			.link-mob-animation:hover::before {
+				content: attr(data-text);
+				opacity: 1;
+				letter-spacing: 10px;
+			}
+
+			/* Main styles */
+
+			.container {
+				max-width: 100vw;
+				padding: 0px 30px;
+				margin: 0 auto;
+				height: 100vh;
+				animation: scale 1.5s ease;
+			}
+
+			/* Header */
+
+			.header {
+				padding-top: 20px;
+			}
+
+			.header__content {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.logo__block {
+				z-index: 3;
+			}
+
+			.brand-mark {
+				display: inline-flex;
+				align-items: center;
+				font-family: 'Poppins', sans-serif;
+				font-size: 24px;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				color: #ffffff;
+				text-shadow: 0 2px 14px rgba(16, 16, 28, 0.35);
+				transition: opacity 0.25s ease;
+			}
+
+			.brand-mark:hover {
+				opacity: 0.85;
+			}
+
+			.home__link-screen {
+				text-transform: uppercase;
+				font-size: 30px;
+			}
+
+			.home__link-screen a {
+				position: relative;
+			}
+
+			.btn__menu {
+				position: relative;
+				width: 113px;
+				height: 24px;
+				border: none;
+				cursor: pointer;
+				background-color: transparent;
+				z-index: 3;
+			}
+
+			.bar-1,
+			.bar-2,
+			.bar-3 {
+				position: absolute;
+				right: 0;
+				height: 2px;
+				background-color: #fff;
+				transition: 0.4s;
+			}
+
+			.bar-1 {
+				top: 0;
+				width: 20px;
+			}
+
+			.bar-2 {
+				top: 9px;
+				width: 30px;
+			}
+
+			.bar-3 {
+				top: 18px;
+				width: 40px;
+			}
+
+			.change .bar-1 {
+				width: 40px;
+				transform: translate(0, 7px) rotate(-45deg);
+			}
+
+			.change .bar-2 {
+				opacity: 0;
+			}
+
+			.change .bar-3 {
+				transform: translate(0, -11px) rotate(45deg);
+			}
+
+			.mobile-menu {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 0;
+				background-color: #9979a7;
+				z-index: 2;
+				transition: height 0.6s ease-in-out;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+
+			.mobile-menu .active {
+				height: 100px;
+			}
+
+			.mobile-list {
+				opacity: 0;
+				display: none;
+				flex-direction: column;
+				align-items: center;
+				gap: 20px;
+				transition: opacity 0.6s ease-in-out;
+				z-index: 3;
+			}
+
+			.mobile-list-a {
+				text-transform: uppercase;
+				font-size: 30px;
+				opacity: 0.7;
+				transition: opacity 0.3s ease-in-out;
+			}
+
+			/* MAINS */
+
+			.main {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+
+			.main-bg {
+				position: relative;
+				max-width: 760px;
+				max-height: 690px;
+				width: 100%;
+				height: auto;
+			}
+
+			.main-bg-img {
+				width: 100%;
+				height: auto;
+			}
+
+			.mob-bg-img {
+				display: none;
+			}
+
+			.navink-1 {
+				height: max-content;
+				top: 118px;
+				left: 83%;
+			}
+
+			.navink-2 {
+				height: max-content;
+				top: 400px;
+				left: 20%;
+			}
+
+			.navink-3 {
+				height: max-content;
+				top: 400px;
+				left: 65%;
+			}
+
+			.navink-4 {
+				height: max-content;
+				top: 575px;
+				left: 95%;
+			}
+
+			.networks {
+				height: 75%;
+			}
+
+			.network-wrapp {
+				height: 75%;
+			}
+
+			.navigation-link {
+				position: absolute;
+				font-size: 32px;
+				opacity: 0.7;
+				font-family: 'Poppins', sans-serif;
+			}
+
+			.navigation-link:hover {
+				opacity: 1;
+			}
+
+			.network-block {
+				display: grid;
+				grid-template-columns: 180px 180px 180px 180px;
+				gap: 20px;
+				padding-bottom: 200px;
+			}
+
+			.network-wrapp::-webkit-scrollbar {
+				display: none;
+				width: 0px;
+			}
+
+			.network-item {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 16px;
+				cursor: pointer;
+			}
+
+			.network-item img {
+				width: 100px;
+				height: 100px;
+				border-radius: 50%;
+			}
+
+			.network-text {
+				font-size: 32px;
+				color: #101010;
+			}
+
+			.philosophy-block {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				height: 100%;
+			}
+
+			.philosophy-text {
+				color: white;
+				font-size: 30px;
+				font-weight: bold;
+				text-transform: uppercase;
+				font-family: 'Raleway', sans-serif;
+				text-align: center;
+			}
+
+			.first-link {
+				position: absolute;
+				left: -8px;
+				bottom: 0px;
+				opacity: 0.5;
+				transform: rotate(90deg);
+			}
+
+			.first-link img {
+				width: 200px;
+				height: 200px;
+			}
+
+			.second-link {
+				position: absolute;
+				left: -23px;
+				bottom: 200px;
+				opacity: 0.5;
+			}
+
+			.second-link img {
+				width: 250px;
+				height: 250px;
+			}
+
+			/* Media */
+
+			@media (max-width: 970px) {
+				.link-box {
+					flex-direction: row;
+					gap: 20px;
+					top: auto;
+					bottom: 24px;
+					left: 50%;
+					transform: translateX(-50%);
+					z-index: 5;
+				}
+			}
+
+			@media (max-width: 880px) {
+				.star {
+					max-width: 500px;
+					max-height: 500px;
+					left: -10%;
+					bottom: 10%;
+				}
+
+				.main-bg {
+					max-width: 560px;
+					max-height: 490px;
+				}
+
+				.navigation-link {
+					font-size: 26px;
+				}
+
+				.navink-1 {
+					top: 80px;
+					left: 83%;
+				}
+
+				.navink-2 {
+					top: 300px;
+					left: 18%;
+				}
+
+				.navink-3 {
+					top: 300px;
+					left: 65%;
+				}
+
+				.navink-4 {
+					top: 430px;
+					left: 90%;
+				}
+			}
+
+			@media (max-width: 790px) {
+				.network-block {
+					grid-template-columns: 180px 180px;
+				}
+
+				.home__link-screen {
+					display: none;
+				}
+			}
+
+			@media (max-width: 630px) {
+				.star {
+					max-width: 320px;
+					max-height: 320px;
+					left: -10%;
+					bottom: 10%;
+				}
+
+				.main-bg {
+					max-width: 300px;
+					max-height: 670px;
+				}
+
+				.main-bg-img {
+					display: none;
+				}
+
+				.mob-bg-img {
+					display: block;
+				}
+
+				.navink-1 {
+					top: 25px;
+					left: 23%;
+				}
+
+				.navink-2 {
+					top: 175px;
+					left: 40%;
+				}
+
+				.navink-3 {
+					top: 345px;
+					left: 10%;
+				}
+
+				.navink-4 {
+					top: 560px;
+					left: 35%;
+				}
+			}
+
+			@media (max-width: 440px) {
+				.network-block {
+					grid-template-columns: 130px 130px;
+				}
+
+				.network-item img {
+					width: 80px;
+					height: 80px;
+				}
+
+				.network-text {
+					font-size: 26px;
+				}
+
+				.brand-mark {
+					font-size: 20px;
+				}
+			}
+
+			/* Animation */
+
+			@keyframes scale {
+				0% {
+					transform: scale(0.6);
+				}
+
+				100% {
+					transform: scale(1);
+				}
+			}
+		</style>
+	</head>
+	<body class="scale-anim">
+		<div class="cursor"></div>
+
+		<div id="loader">
+			<span class="color">m3taR3B</span>
+		</div>
+
+		<div class="bg">
+			<img src="./images/fon.jpg" alt="" />
+		</div>
+
+		<div id="particles"></div>
+		<div class="star">
+			<img class="star-img" src="./images/star.png" alt="" />
+		</div>
+		<div class="link-box">
+			<a class="link-item" href="https://github.com/theYahia/m3taR3B" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+				<img src="./images/github-logo.png" alt="GitHub" />
+			</a>
+			<a class="link-item" href="https://x.com/TheTieTieTies" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+				<img src="./images/twitter-logo.png" alt="X / Twitter" />
+			</a>
+		</div>
+		<div class="container">
+			<header class="header">
+				<section class="header__content">
+					<div class="logo__block">
+						<a href="./index.html" class="brand-mark">m3taR3B</a>
+					</div>
+					<div class="home__link-screen">
+						<a href="./index.html" data-text="HOME" class="link-animation">Home</a>
+					</div>
+					<button class="btn__menu" onclick="myFunction(this)">
+						<span class="bar-1"></span>
+						<span class="bar-2"></span>
+						<span class="bar-3"></span>
+					</button>
+				</section>
+				<section class="mobile-menu">
+					<ul class="mobile-list">
+						<li class="mobile-list-li">
+							<a data-text="HOME" href="./index.html" class="mobile-list-a link-mob-animation">HOME</a>
+						</li>
+						<li class="mobile-list-li">
+							<a data-text="MAINNET" href="./pages/networks.html" class="mobile-list-a link-mob-animation">MAINNET</a>
+						</li>
+						<li class="mobile-list-li">
+							<a data-text="TESTNET" href="./pages/testnet.html" class="mobile-list-a link-mob-animation">TESTNET</a>
+						</li>
+						<li class="mobile-list-li">
+							<a data-text="PHILOSOPHY" href="./pages/philosophy.html" class="mobile-list-a link-mob-animation">OUR PHILOSOPHY</a>
+						</li>
+						<li class="mobile-list-li">
+							<a data-text="TEAM" href="./pages/team.html" class="mobile-list-a link-mob-animation">TEAM</a>
+						</li>
+					</ul>
+				</section>
+			</header>
+			<main class="main">
+				<div class="main-bg">
+					<img class="main-bg-img" src="./images/orion.png" alt="Orion Image" />
+					<img class="mob-bg-img" src="./images/bg-mob.png" alt="Orion Mobile Image" />
+					<a data-text="MAINNET" class="navigation-link link-animation navink-1" href="./pages/networks.html">
+						mainnet
+					</a>
+					<a data-text="TESTNET" class="navigation-link link-animation navink-2" href="./pages/testnet.html">
+						testnet
+					</a>
+					<a data-text="PHILOSOPHY" class="navigation-link link-animation navink-3" href="./pages/philosophy.html">our philosophy
+					</a>
+					<a data-text="TEAM" class="navigation-link link-animation navink-4" href="./pages/team.html">
+						team
+					</a>
+				</div>
+			</main>
+		</div>
+
+		<script src="./js/gsap.min.js"></script>
+		<script src="./js/jquery.min.js"></script>
+		<script src="./js/index.js"></script>
+		<script src="./js/scripts.js"></script>
+		<script src="./js/particles.min.js"></script>
+		<script>
+			particlesJS('particles', {
+				particles: {
+					number: { value: 40, density: { enable: true, value_area: 800 } },
+					color: { value: '#ffffff' },
+					shape: {
+						type: 'circle',
+						stroke: { width: 0, color: '#000000' },
+						polygon: { nb_sides: 5 },
+						image: { src: 'img/github.svg', width: 100, height: 100 },
+					},
+					opacity: {
+						value: 0.5,
+						random: false,
+						anim: { enable: false, speed: 1, opacity_min: 0.1, sync: false },
+					},
+					size: {
+						value: 6,
+						random: true,
+						anim: { enable: false, speed: 40, size_min: 0.4, sync: false },
+					},
+					line_linked: {
+						enable: true,
+						distance: 150,
+						color: '#ffffff',
+						opacity: 0.4,
+						width: 1,
+					},
+					move: {
+						enable: true,
+						speed: 6,
+						direction: 'none',
+						random: false,
+						straight: false,
+						out_mode: 'out',
+						bounce: false,
+						attract: { enable: false, rotateX: 600, rotateY: 1200 },
+					},
+				},
+				interactivity: {
+					detect_on: 'canvas',
+					events: {
+						onhover: { enable: true, mode: 'repulse' },
+						onclick: { enable: true, mode: 'push' },
+						resize: true,
+					},
+					modes: {
+						grab: { distance: 400, line_linked: { opacity: 1 } },
+						bubble: {
+							distance: 400,
+							size: 40,
+							duration: 2,
+							opacity: 8,
+							speed: 3,
+						},
+						repulse: { distance: 200, duration: 0.4 },
+						push: { particles_nb: 4 },
+						remove: { particles_nb: 2 },
+					},
+				},
+				retina_detect: true,
+			});
+		</script>
+	</body>
+</html>

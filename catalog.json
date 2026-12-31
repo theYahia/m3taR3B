@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1.0",
+  "publisher": "m3taR3B",
+  "updated_at": "2026-12-31",
+  "skills": [
+    {
+      "id": "genlayer-antseed-validator",
+      "network": "GenLayer Testnet Clarke",
+      "path": "skills/genlayer-antseed-validator/SKILL.md",
+      "tags": ["ai-consensus", "antseed", "validator", "genlayer", "kbf"],
+      "hardware_class": "cpu-server",
+      "status": "ready"
+    },
+    {
+      "id": "flop-validator-ops",
+      "network": "FLOP Network Testnet",
+      "path": "skills/flop-validator-ops/SKILL.md",
+      "tags": ["ai-poui", "substrate", "validator", "da-worker", "flop"],
+      "hardware_class": "cpu-bare-metal",
+      "status": "ready"
+    },
+    {
+      "id": "logos-node-ops",
+      "network": "Logos / Nomos Testnet v0.4.4",
+      "path": "skills/logos-node-ops/SKILL.md",
+      "tags": ["privacy-l1", "cryptarchia", "blend", "empowering", "logos"],
+      "hardware_class": "cpu-adx-vps",
+      "status": "ready"
+    },
+    {
+      "id": "zcash-crosslink-finalizer",
+      "network": "Zcash Crosslink Feature Net (v23 / Round 4)",
+      "path": "skills/zcash-crosslink-finalizer/SKILL.md",
+      "tags": ["zcash", "crosslink", "finalizer", "hybrid-pos", "zero-kyc"],
+      "hardware_class": "cpu-vps",
+      "status": "ready"
+    },
+    {
+      "id": "junoclaw-g2-observer",
+      "network": "JunoClaw G2 Public Testnet",
+      "path": "skills/junoclaw-g2-observer/SKILL.md",
+      "tags": ["junoclaw", "commonware", "post-quantum", "mayo2", "observer"],
+      "hardware_class": "cpu-unique-asn-vps",
+      "status": "ready"
+    },
+    {
+      "id": "bittensor-sn5-hone-antseed",
+      "network": "Bittensor Mainnet — SN5 Hone (dTAO)",
+      "path": "skills/bittensor-sn5-hone-antseed/SKILL.md",
+      "tags": ["bittensor", "dtao", "sn5-hone", "antseed", "cashflow"],
+      "hardware_class": "cpu-vps",
+      "status": "ready"
+    }
+  ]
+}
